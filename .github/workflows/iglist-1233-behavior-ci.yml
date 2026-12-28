@@ -1,0 +1,14 @@
+name: IGListKit identifier behavior
+on:
+  push:
+    branches: ['tmp/ci-*']
+jobs:
+  behavior:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run the identity and stable-key examples
+        run: |
+          xcrun clang++ -fobjc-arc -fmodules -framework Cocoa -I Source/IGListDiffKit -I Source/IGListDiffKit/Internal evidence/behavior.m Source/IGListDiffKit/IGListDiff.mm Source/IGListDiffKit/IGListIndexSetResult.m Source/IGListDiffKit/IGListIndexPathResult.m Source/IGListDiffKit/IGListMoveIndex.m Source/IGListDiffKit/IGListMoveIndexPath.m Source/IGListDiffKit/IGListBatchUpdateData.mm -o /tmp/iglist-1233-behavior
+          /tmp/iglist-1233-behavior
