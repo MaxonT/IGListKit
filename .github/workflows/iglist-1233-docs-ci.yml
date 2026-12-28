@@ -1,0 +1,20 @@
+name: IGListKit guide documentation build
+on:
+  push:
+    branches: ['tmp/ci-*']
+jobs:
+  docs:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+      - run: gem install jazzy --no-document
+      - name: Build documentation
+        run: |
+          set -euo pipefail
+          command -v jazzy
+          ./scripts/build_docs.sh
+          grep -q 'stable identifier' docs/iglistdiffable-and-equality.html
